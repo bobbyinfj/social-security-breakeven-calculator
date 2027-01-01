@@ -379,7 +379,7 @@
       </div>
       <button id="resetBtn" type="button">Reset to defaults</button>
     </div>
-    <div class="tablewrap">
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Benefits by claim age">
       <table id="benefitTable">
         <thead><tr><th>Claim age</th><th>Claim date</th><th>Monthly benefit</th><th>Annual benefit</th><th></th></tr></thead>
         <tbody></tbody>
@@ -432,7 +432,7 @@
     <h2>Cumulative total collected &mdash; nominal dollars</h2>
     <p class="sub" style="margin-bottom:0.7rem;">Rows are the age you start Social Security; columns are the age you reach. Each cell is the running total of benefits paid out by then. Scroll right for later ages.</p>
     <p class="heatkey"><span class="chip lo">lowest that year</span><span class="chip mid">middle</span><span class="chip hi">highest that year</span> &mdash; colored down each column</p>
-    <div class="tablewrap">
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Cumulative total, nominal dollars">
       <table class="matrix numgrid" id="tableNominal"></table>
     </div>
   </section>
@@ -442,7 +442,7 @@
     <h2>Cumulative total collected &mdash; real dollars <span id="realNoteTable" style="font-weight:400;font-size:0.85rem;color:var(--ink-dim);"></span></h2>
     <p class="sub" style="margin-bottom:0.7rem;">The same running totals, restated in today's purchasing power at the inflation rate selected above.</p>
     <p class="heatkey"><span class="chip lo">lowest that year</span><span class="chip mid">middle</span><span class="chip hi">highest that year</span> &mdash; colored down each column</p>
-    <div class="tablewrap">
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Cumulative total, real dollars">
       <table class="matrix numgrid" id="tableReal"></table>
     </div>
   </section>
@@ -452,7 +452,7 @@
     <h2>Gap behind the leader &mdash; real dollars <span id="realNoteGap" style="font-weight:400;font-size:0.85rem;color:var(--ink-dim);"></span></h2>
     <p class="sub" style="margin-bottom:0.7rem;">For each age reached, how far behind the best strategy that year each start age is, in today's dollars. The leader is <b>$0</b> (green); everyone else is negative.</p>
     <p class="heatkey"><span class="chip hi">leader ($0)</span><span class="chip mid">middle</span><span class="chip lo">furthest behind</span> &mdash; colored down each column</p>
-    <div class="tablewrap">
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Gap behind the leader, real dollars">
       <table class="matrix numgrid" id="tableGap"></table>
     </div>
   </section>
@@ -461,7 +461,7 @@
     <p class="eyebrow">Reference</p>
     <h2>Breakeven age for every pair</h2>
     <p class="sub" style="margin-bottom:0.9rem;">Row = earlier claim, column = later claim. Cell is the age at which the later age's total catches up.</p>
-    <div class="tablewrap">
+    <div class="tablewrap" tabindex="0" role="region" aria-label="Breakeven age for every pair">
       <table class="matrix" id="matrixTable"></table>
     </div>
   </section>
@@ -551,7 +551,7 @@
     AGES.forEach(age=>{
       const tr = document.createElement('tr');
       tr.innerHTML = `<td>${age}</td><td>${fmtDate(claimDate(age))}</td>`+
-        `<td><input type="number" min="0" step="1" class="benefitInput" data-age="${age}" value="${BENEFITS[age]}"></td>`+
+        `<td><input type="number" min="0" step="1" class="benefitInput" data-age="${age}" aria-label="Monthly benefit at claim age ${age}" value="${BENEFITS[age]}"></td>`+
         `<td>${fmtMoney(BENEFITS[age]*12)}</td>`+
         `<td><button type="button" class="removeAgeBtn" data-age="${age}" title="Remove this claim age" aria-label="Remove claim age ${age}">&times;</button></td>`;
       tbody.appendChild(tr);
